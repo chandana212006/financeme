@@ -1,0 +1,15 @@
+/* Sign-in and registration. Uses the tokens from app.css. */
+.auth-body { background: var(--bg); }
+.auth { min-height: 100vh; display: flex; justify-content: center; padding: var(--s-12) var(--s-4); }
+.auth-box { width: 100%; max-width: 360px; }
+.auth-brand { font-size: var(--fs-3); font-weight: var(--fw-2); margin-bottom: var(--s-12); }
+.auth-tabs { margin-bottom: var(--s-8); }
+.auth-form { display: flex; flex-direction: column; gap: var(--s-4); }
+.auth-head { margin-bottom: var(--s-2); }
+.auth-head h1 { font-size: var(--fs-4); }
+.auth-head p { color: var(--text-2); margin-top: var(--s-1); }
+.form-error { color: var(--danger); }
+.auth-demo { margin-top: var(--s-8); padding-top: var(--s-8); border-top: 1px solid var(--border); }
+.auth-demo p { color: var(--text-3); font-size: var(--fs-1); margin-top: var(--s-2); }
+.auth .notice { margin-bottom: var(--s-6); }
+.auth .notice code { font-size: var(--fs-1); }

@@ -1,0 +1,20 @@
+# Local database and runtime files
+storage/*
+!storage/.htaccess
+*.sqlite
+*.sqlite3
+*.db
+
+# User uploads
+uploads/avatars/*
+!uploads/avatars/.gitkeep
+
+# Local config overrides and environment files
+config/config.local.php
+.env*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
