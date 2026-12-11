@@ -24,8 +24,8 @@ recurring bills and analytics. **PHP 8.1+ · MySQL 8 · vanilla JS · Chart.js �
 3. Open http://localhost:8000. The database `financeme` and all tables are created automatically on first
    request (the schema is in `database/schema.sql` if you prefer to import it yourself).
 
-4. Click **Explore the live demo** for an instant sandbox full of sample data, or create an account
-   (keep "Start with sample student data" ticked to get a populated dashboard).
+4. Click **Try the demo account** for a temporary account full of sample data, or create an account
+   (keep **Add sample data** ticked to get a populated dashboard).
 
 **No MySQL handy?** `FM_DB_DRIVER=sqlite php -S localhost:8000 router.php` runs the same app on SQLite
 (`storage/financeme.sqlite`, needs the `pdo_sqlite` extension).
@@ -39,7 +39,7 @@ includes/components/  head, sidebar, navbar partials
 database/       schema.sql (MySQL) + schema.sqlite.sql
 assets/css/     app.css (design system + pages), auth.css
 assets/js/core/        utils, api client, store (all derived figures)
-assets/js/components/  ui (toast, modal, confirm, dropdown, segmented, confetti), charts, widgets, forms
+assets/js/components/  ui (toast, modal, confirm, dropdown, segmented control, empty states), charts, widgets, forms
 assets/js/pages/       overview, transactions, budgets, goals, recurring, analytics, profile, settings
 ```
 
@@ -54,7 +54,7 @@ Nothing on the dashboard is hard-coded — every figure is computed in `assets/j
 | Available to spend | this month's income − this month's expenses − recurring payments still due this month (incl. overdue) |
 | Safe daily spend | available ÷ days left in the month |
 | Savings rate | (income − expenses) ÷ income |
-| Budget status | spent ÷ limit: ≥ 80 % "almost there", ≥ 100 % "over"; projection = spend-per-day × days in month |
+| Budget status | spent ÷ limit: ≥ 80 % shows "₹X left" as a warning, ≥ 100 % shows "₹X over"; below 80 % shows "On pace to go over" when the projection passes the limit, else "On track"; projection = spend-per-day × days in month |
 | Goal pace | remaining ÷ months to deadline, compared with your last-90-days contribution rate |
 
 ## Security
@@ -69,6 +69,6 @@ Nothing on the dashboard is hard-coded — every figure is computed in `assets/j
 
 ## Sample data
 
-Sample rows carry `is_demo = 1`, show a purple **Sample** tag, and a banner explains it. Settings → *Clear
-sample data* deletes only those rows. Demo sandboxes (from "Explore the live demo") are deleted on logout and
+Sample rows carry `is_demo = 1`, show a **Sample** tag, and a banner explains it. Settings → *Clear
+sample data* deletes only those rows. Demo accounts (from **Try the demo account**) are deleted on logout and
 purged after two days.
