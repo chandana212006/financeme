@@ -16,7 +16,7 @@ function throttle_check(): void
     $now = time();
     $_SESSION['auth_fail'] = array_values(array_filter($_SESSION['auth_fail'] ?? [], static fn($t) => $t > $now - 600));
     if (count($_SESSION['auth_fail']) >= 8) {
-        json_error('Too many attempts. Please wait a few minutes and try again.', 429);
+        json_error('Too many attempts. Wait a few minutes and try again.', 429);
     }
 }
 

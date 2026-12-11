@@ -103,20 +103,20 @@ function api_guard(bool $requireAuth = true): ?int
 {
     set_exception_handler(static function (Throwable $e) {
         error_log('[financeme] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
-        json_error('Something went wrong on our side. Please try again.', 500);
+        json_error('Something went wrong on the server. Try again.', 500);
     });
 
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     if ($method !== 'GET') {
         $sent = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
         if (!is_string($sent) || !hash_equals(csrf_token(), $sent)) {
-            json_error('Your session expired. Please refresh the page.', 419);
+            json_error('Your session expired. Refresh the page.', 419);
         }
     }
     if ($requireAuth) {
         $uid = current_user_id();
         if (!$uid) {
-            json_error('Please sign in to continue.', 401);
+            json_error('Sign in to continue.', 401);
         }
         return $uid;
     }

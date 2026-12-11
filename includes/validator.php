@@ -106,7 +106,7 @@ final class Validator
             return $this;
         }
         if (!in_array($v, $allowed, true)) {
-            return $this->err($f, "Please choose a valid $label.");
+            return $this->err($f, "Choose a valid $label.");
         }
         $this->clean[$f] = $v;
         return $this;
@@ -119,7 +119,7 @@ final class Validator
             return $this->err($f, 'Email is required.');
         }
         if (!filter_var($v, FILTER_VALIDATE_EMAIL) || mb_strlen($v) > 160) {
-            return $this->err($f, 'Please enter a valid email address.');
+            return $this->err($f, 'Enter a valid email address.');
         }
         $this->clean[$f] = mb_strtolower($v);
         return $this;
@@ -146,7 +146,7 @@ final class Validator
     public function valid(): array
     {
         if ($this->errors) {
-            json_error('Please fix the highlighted fields.', 422, $this->errors);
+            json_error('Fix the highlighted fields.', 422, $this->errors);
         }
         return $this->clean;
     }

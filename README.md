@@ -27,7 +27,10 @@ recurring bills and analytics. **PHP 8.1+ · MySQL 8 · vanilla JS · Chart.js �
 4. Click **Try the demo account** for a temporary account full of sample data, or create an account
    (keep **Add sample data** ticked to get a populated dashboard).
 
-**No MySQL handy?** `FM_DB_DRIVER=sqlite php -S localhost:8000 router.php` runs the same app on SQLite
+**On Windows, double-click `start.bat`: it finds PHP, loads the SQLite driver, starts the server on
+http://127.0.0.1:8000 and opens your browser. Keep its window open while you use the app.
+
+No MySQL handy?** `FM_DB_DRIVER=sqlite php -S localhost:8000 router.php` runs the same app on SQLite
 (`storage/financeme.sqlite`, needs the `pdo_sqlite` extension).
 
 ## Structure

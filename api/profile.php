@@ -58,7 +58,7 @@ switch ($_GET['action'] ?? '') {
     case 'avatar': {
         $f = $_FILES['avatar'] ?? null;
         if (!$f || !is_array($f) || ($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-            json_error('Please choose an image to upload.', 422, ['avatar' => 'No file received.']);
+            json_error('Choose an image to upload.', 422, ['avatar' => 'No file received.']);
         }
         if ($f['size'] > $cfg['max_avatar_bytes']) {
             json_error('Image must be 2 MB or smaller.', 422, ['avatar' => 'File too large.']);
@@ -66,14 +66,14 @@ switch ($_GET['action'] ?? '') {
         $info = @getimagesize($f['tmp_name']);
         $types = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp', IMAGETYPE_GIF => 'gif'];
         if (!$info || !isset($types[$info[2]])) {
-            json_error('Please upload a JPG, PNG, WEBP or GIF image.', 422, ['avatar' => 'Unsupported file type.']);
+            json_error('Upload a JPG, PNG, WEBP or GIF image.', 422, ['avatar' => 'Unsupported file type.']);
         }
         if (!is_dir($cfg['upload_dir'])) {
             mkdir($cfg['upload_dir'], 0775, true);
         }
         $name = 'u' . $uid . '_' . bin2hex(random_bytes(8)) . '.' . $types[$info[2]];
         if (!move_uploaded_file($f['tmp_name'], $cfg['upload_dir'] . '/' . $name)) {
-            json_error('Could not save the image. Please try again.', 500);
+            json_error('Could not save the image. Try again.', 500);
         }
         remove_avatar_file($user['avatar_path']);
         q('UPDATE users SET avatar_path = ? WHERE id = ?', [$name, $uid]);

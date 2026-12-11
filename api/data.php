@@ -7,7 +7,7 @@ $uid = api_guard();
 $user = current_user();
 if (!$user) {
     logout_user();
-    json_error('Please sign in to continue.', 401);
+    json_error('Sign in to continue.', 401);
 }
 
 $hasDemo = (bool)q('SELECT (SELECT COUNT(*) FROM transactions WHERE user_id = ? AND is_demo = 1)
